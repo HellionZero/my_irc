@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   server.cpp                                         :+:      :+:    :+:   */
+/*   Server.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lsarraci <lsarraci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 16:32:47 by lsarraci          #+#    #+#             */
-/*   Updated: 2026/08/06 16:43:29 by lsarraci         ###   ########.fr       */
+/*   Updated: 2026/08/17 17:21:10 by lsarraci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ Server::Server(unsigned short port, const std::string &password) : _port(port), 
 {
 }
 
-Server::Server(const Server &other) : _port(other._port), _socketFD(other._socketFD), _password(other._password)
+Server::Server(const Server &other)
 {
 	if (this != &other)
 	{
@@ -35,4 +35,8 @@ Server &Server::operator=(const Server &other)
 		_password = other._password;
 	}
 	return *this;
+}
+
+Server::~Server(){
+	std::cout<<"shutting down";
 }
